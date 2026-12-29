@@ -8,11 +8,11 @@
 
 A studio meets at 09:00 every Monday in New York. London needs a 14:00 start or later. Kathmandu needs to finish by 20:30. Moving the whole series to a fixed UTC start would change **34 of 38 meetings**. Two short exceptions keep **35 meetings unchanged**.
 
-| New York plan | Meetings moved | Weeks with conflicts |
+| New York | Moved | Conflicts |
 | --- | ---: | ---: |
 | Keep 09:00 | 0 | 3 |
-| Move to 10:00 from March 15 through November 1 | 34 | 0 |
-| Move to 10:00 on March 15, March 22 and November 1 | 3 | 0 |
+| 10:00 from Mar 15 to Nov 1 | 34 | 0 |
+| 10:00 on Mar 15, Mar 22 and Nov 1 | 3 | 0 |
 
 ## Plan your week
 

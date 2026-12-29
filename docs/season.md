@@ -6,11 +6,17 @@
 
 A team already meets at 09:00 New York time on Mondays. The next 38 dates run from March 1 to November 15, 2027. Each 45-minute meeting must fit the local availability of three groups.
 
-| City | Local hours | March 1 | March 15 before | March 15 after |
-| --- | --- | --- | --- | --- |
-| New York | 09:00–10:45 | 09:00–09:45 | 09:00–09:45 | 10:00–10:45 |
-| London | 14:00–15:45 | 14:00–14:45 | 13:00–13:45 | 14:00–14:45 |
-| Kathmandu | 18:30–20:30 | 19:45–20:30 | 18:45–19:30 | 19:45–20:30 |
+- New York is available from 09:00 to 10:45.
+- London is available from 14:00 to 15:45.
+- Kathmandu is available from 18:30 to 20:30.
+
+On March 1 the original start is 09:00 in New York, 14:00 in London and 19:45 in Kathmandu. Here are the local starts on March 15.
+
+| City | Before | After |
+| --- | ---: | ---: |
+| New York | 09:00 | 10:00 |
+| London | 13:00 | 14:00 |
+| Kathmandu | 18:45 | 19:45 |
 
 On March 15 London first becomes available at 14:00 UTC. Kathmandu closes at 14:45 UTC. A 45-minute meeting can start only at 14:00 UTC. The same holds on March 22 and November 1. No other Monday needs to move.
 
