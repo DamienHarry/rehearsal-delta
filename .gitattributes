@@ -1,0 +1,3 @@
+*.ics -text whitespace=cr-at-eol
+index.html text eol=lf
+*.json text eol=lf

@@ -1,0 +1,22 @@
+{
+  "schema": "rehearsal-delta/counts-v1",
+  "tzdb": "2026f",
+  "weeks": 38,
+  "windows": 3,
+  "fixed": 0,
+  "originalConflicts": 3,
+  "originalMisses": 3,
+  "limit": null,
+  "conflicts": 0,
+  "misses": 0,
+  "moves": 3,
+  "minutes": 180,
+  "ranges": 2,
+  "originallyClearMoved": 0,
+  "unavoidableConflicts": 0,
+  "firstUtcReference": {
+    "moves": 34,
+    "conflicts": 0,
+    "misses": 0
+  }
+}

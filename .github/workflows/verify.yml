@@ -9,15 +9,23 @@ permissions:
 
 jobs:
   test:
-    name: Check calendar changes and export modes
+    name: Check weekly time shifts, review calendars and export modes
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 22
+          package-manager-cache: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.12'
+      - run: node --test season.test.cjs
       - run: python -B -m unittest test_rehearsal_delta.py
       - run: python -B rehearsal_delta.py examples/before.ics examples/after.ics --no-topic
+      - run: node build.cjs --check
+      - run: node season.cjs examples/season.json --counts --check
+      - run: node season.cjs --template examples/weekly.ics

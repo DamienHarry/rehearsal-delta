@@ -1,0 +1,14 @@
+{
+  "schema": "rehearsal-delta/season-v1",
+  "tzdb": "2026f",
+  "first": "2026-12-06",
+  "at": "10:00",
+  "weeks": 4,
+  "duration": 45,
+  "flex": 60,
+  "fixed": [],
+  "windows": [
+    { "zone": "America/New_York", "open": "10:00", "close": "12:00", "days": [7] },
+    { "zone": "Europe/London", "open": "16:00", "close": "17:00", "days": [7] }
+  ]
+}

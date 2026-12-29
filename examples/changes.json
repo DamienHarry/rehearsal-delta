@@ -1,0 +1,31 @@
+{
+  "before_anchor": "2026-12-19",
+  "after_anchor": "2026-12-20",
+  "changes": [
+    {
+      "offset": -7,
+      "status": "moved",
+      "before": "2026-12-12",
+      "after": "2026-12-13"
+    },
+    {
+      "offset": -1,
+      "status": "moved",
+      "before": "2026-12-18",
+      "after": "2026-12-19"
+    },
+    {
+      "offset": 0,
+      "status": "moved",
+      "before": "2026-12-19",
+      "after": "2026-12-20"
+    }
+  ],
+  "shared_dates": [
+    {
+      "date": "2026-12-19",
+      "before_offset": 0,
+      "after_offset": -1
+    }
+  ]
+}
