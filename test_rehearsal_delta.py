@@ -46,14 +46,14 @@ def calendar(anchor, offsets, topic=TOPIC, folded=False):
     return ("\r\n".join(fold(line) if folded else line for line in lines) + "\r\n").encode("utf-8")
 
 
-def run_cli(before, after):
+def run_cli(before, after, *options):
     with tempfile.TemporaryDirectory() as directory:
         root = Path(directory)
         paths = [root / "before.ics", root / "after.ics"]
         for path, content in zip(paths, (before, after)):
             path.write_bytes(content)
         return subprocess.run(
-            [sys.executable, str(CLI), *map(str, paths)],
+            [sys.executable, str(CLI), *map(str, paths), *options],
             cwd=root,
             capture_output=True,
             encoding="utf-8",
@@ -167,6 +167,53 @@ class RehearsalDeltaCliTests(unittest.TestCase):
         ):
             with self.subTest(sample=sample):
                 self.assert_rejected(reference, sample)
+
+
+class HandoffTests(unittest.TestCase):
+    def test_markdown_and_no_topic_never_expose_titles_or_uids(self):
+        title = "SECRET_MARKER ](https://private.example/) | 待确认"
+        before = calendar("2026-12-19", [-7, -1, 0], title)
+        after = calendar("2026-12-20", [-7, -1, 0, 5], title)
+        for options in (("--format", "markdown"), ("--no-topic",)):
+            result = run_cli(before, after, *options)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            for token in ("SECRET_MARKER", "private.example", title.encode().hex(), "UID:"):
+                self.assertNotIn(token, result.stdout)
+            if options[0] == "--no-topic":
+                self.assertNotIn("topic", json.loads(result.stdout))
+            else:
+                self.assertIn("- [ ] 2026-12-19", result.stdout)
+                self.assertIn("| +5 | added | — | 2026-12-25 |", result.stdout)
+                self.assertIn("Changed slots 4 / 4", result.stdout)
+
+    def test_check_status_preserves_report_and_uses_two_for_bad_input(self):
+        before = calendar("2026-12-19", [-1, 0])
+        after = calendar("2026-12-19", [-1, 0, 1])
+        self.assertEqual(run_cli(before, before, "--check").returncode, 0)
+        different = run_cli(before, after, "--check", "--no-topic")
+        self.assertEqual(different.returncode, 1)
+        self.assertEqual(json.loads(different.stdout)["changes"][2]["status"], "added")
+        bad = run_cli(before, b"invalid", "--check", "--format", "markdown")
+        self.assertEqual(bad.returncode, 2)
+        self.assertFalse(bad.stdout)
+        self.assertNotIn("after.ics", bad.stderr)
+
+    def test_rejects_invalid_utc_stamp_version_or_uid_topic(self):
+        reference = calendar("2026-12-19", [0])
+        for old, new in [
+            (b"20261208T120000Z", b"20261208T250000Z"),
+            (b"20261208T120000Z", b"20260229T120000Z"),
+            (b"20261208T120000Z", b"20261208T120000"),
+            (b"DTSTAMP:20261208T120000Z\r\n", b""),
+            (b"VERSION:2.0\r\n", b""),
+        ]:
+            run = run_cli(reference, reference.replace(old, new))
+            self.assertEqual(run.returncode, 2, run.stdout)
+        for title in ("x"*161, "a\x01b", "🌊"*81):
+            raw = calendar("2026-12-19", [0], title)
+            self.assertEqual(run_cli(raw, raw).returncode, 2)
+        edge = calendar("2026-12-19", [0], "🌊"*80)
+        self.assertEqual(run_cli(edge, edge).returncode, 0)
 
 
 if __name__ == "__main__":
